@@ -5,8 +5,6 @@ const ventasDiarias = [320, 410, 280, 390, 510, 620, 700, 300, 290, 450,
 480, 530, 610, 680, 350, 330, 420, 470, 560, 640,
 710, 380, 360, 440, 500, 590, 650, 720, 400, 370];
 
-/**Implementa por fuerza bruta mejorSemanaBruta(dias, k), que sume cada bloque de k días desde cero, y anota su complejidad. */
-
 function mejorSemanaBruta(dias, k){
     if(dias.length < k) return null;
 
@@ -23,10 +21,7 @@ function mejorSemanaBruta(dias, k){
         }
     }
     return { maximo, ...dia}
-    //return {totalMaximo, diaInicioSemana}
 }
-
-/**Implementa mejorSemana(dias, k) con ventana deslizante: calcula la primera ventana y luego suma el día que entra y resta el que sale. Devuelve el total máximo y el día en que inicia esa semana.*/
 
 function mejorSemana(dias, k){
     if(dias.length < k) return null;
@@ -63,7 +58,54 @@ console.timeEnd();
 console.time();
 console.log(mejorSemana(ventasNumeros, 7));
 console.timeEnd();
-/**Implementa parMasCercano(precios, presupuesto) con dos punteros sobre los precios del catálogo ordenados de menor a mayor: devuelve los dos productos cuya suma sea la mayor posible sin superar el presupuesto. */
+
+function comboRegaloMap(catalogo, valor) {
+    const map = new Map();
+    let complemento = 0;
+    for (const item of catalogo) {
+        complemento = valor - item.precio;
+        if (map.has(complemento))
+            return { productoUno: item.producto, productoDos: map.get(complemento) };
+        map.set(item.precio, item.producto);
+    }
+    return null;
+}
+
+function crearMaps() {
+    return new Map();
+}
+
+function productoEstrellaPorCiudad(ventas) {
+    const mapCiudades = crearMaps();
+
+    for (const venta of ventas) {
+        const ciudad = normalizarPalabra(venta.ciudad)
+        if (!mapCiudades.has(ciudad)) mapCiudades.set(ciudad, crearMaps());
+        const conteo = mapCiudades.get(ciudad);
+        conteo.set(venta.producto, (conteo.get(venta.producto) || 0) + 1);
+    }
+
+    let masApariciones = [];
+    for (const [ciudad, valor] of mapCiudades) {
+        const [producto, cantidad] = ([...valor].sort((a, b) => b[1] - a[1])[0]);
+        masApariciones.push({
+            ciudad,
+            producto, cantidad
+        });
+    }
+    return masApariciones;
+}
+
+function primerClienteUnico(ventas) {
+    const map = crearMaps();
+    for (const venta of ventas) {
+        map.set(venta.cliente, (map.get(venta.cliente) || 0) + 1);
+    }
+    for (const [clave, valor] of map) {
+        if (valor === 1) return clave;
+    }
+    return null;
+}
 
 function parMasCercano(precios, presupuesto) {
     const ordenados = [...precios].sort((a, b) => a.precio - b.precio);
@@ -87,7 +129,6 @@ function parMasCercano(precios, presupuesto) {
     }
     return productos
 }
-console.log(parMasCercano(productos, 10));
 
 function generarNumeros(n){
     const numeros = [];

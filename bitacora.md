@@ -2,70 +2,70 @@
 
 ## Contenido
 
-**Semana 1**
+**Dia 1:**
 1. [Minireto 1: Diccionario de datos y casos borde](#minireto-1-diccionario-de-datos-y-casos-borde)
 2. [Minireto 2: Pseudocódigo, pruebas y trazas](#minireto-2-pseudocódigo-pruebas-y-trazas)
 3. [Minireto 3: Funciones con métodos de arreglos](#minireto-3-funciones-con-métodos-de-arreglos)
 4. [Minireto 4: Errores encontrados (v0.1)](#minireto-4-errores-encontrados-motor-v01)
 
-**Semana 2**
+**Dia 2:**
 
-5. [Minireto 5: Medición de operaciones](#minireto-5-medición-de-operaciones)
-6. [Minireto 6: Complejidad de `clientesRecurrentes`](#minireto-6-complejidad-de-clientesrecurrentes)
-7. [Minireto 7: Análisis de recursos (tiempo y espacio)](#minireto-7-análisis-de-recursos-tiempo-y-espacio)
+5. [Minireto 1: Diccionario de datos y casos borde](#minireto-1-diccionario-de-datos-y-casos-borde)
+6. [Minireto 2: Pseudocódigo, pruebas y trazas](#minireto-2-pseudocódigo-pruebas-y-trazas)
+7. [Minireto 3: Funciones con métodos de arreglos](#minireto-3-funciones-con-métodos-de-arreglos)
+8. [Minireto 4: Errores encontrados (v0.1)](#minireto-4-errores-encontrados-motor-v01)
 
 ---
 
-# SEMANA 1
+## Dia 1
 
-## Minireto 1: Diccionario de datos y casos borde
+### Minireto 1: Primer tueste: el repositorio y los datos
 
-### Diccionario de datos
+### P1.5 Diccionario de datos
 
 | Campo | Tipo | Descripción |
-|---|---|---|
+| --- | --- | --- |
 | `id` | Number | Identificador único de cada registro de venta. Permite diferenciar una venta de otra. |
 | `fecha` | String | Fecha en la que se realizó la venta, en formato AAAA-MM-DD. |
-| `cliente` | String | Código que identifica al cliente que realizó la compra. Ejemplo: C01. |
+| `cliente` | String | Código que identifica al cliente que realizó la compra. |
 | `producto` | String | Nombre del producto que fue vendido. |
 | `ciudad` | String | Ciudad asociada a la venta o ubicación del cliente. |
 | `cantidad` | Number | Número de unidades del producto registradas en la venta. |
 | `precio` | Number | Precio unitario del producto vendido, en pesos colombianos (COP). |
 
-### Casos borde
+### P1.6 Casos borde
 
-**Caso 1. Inconsistencia en el nombre de las ciudades**
+**Caso 1. Inconsistencia en el nombre de las ciudades:**
+
 - **Problema:** en el registro con ID 5 aparece "medellín" con minúscula, mientras que en otros aparece "Medellín" con mayúscula inicial.
 - **Decisión:** normalizar los nombres de las ciudades para que todos tengan el mismo formato. Así, al agrupar con `reduce()` no se crean categorías duplicadas.
 
-**Caso 2. Cantidad de productos igual a cero**
+**Caso 2. Cantidad de productos igual a cero:**
+
 - **Problema:** en el registro con ID 8 la cantidad es 0, lo que representa una venta sin unidades vendidas.
 - **Decisión:** revisar el registro para saber si es una venta cancelada o un error de digitación. Si no hubo venta real, no se contabiliza como venta efectiva. No se modifica el dato sin verificarlo.
 
-**Caso 3. Validación de los códigos de clientes**
+**Caso 3. Validación de los códigos de clientes:**
+
 - **Problema:** los clientes se identifican con códigos como C01, C02 y C03, pero no hay un listado maestro para comprobar que todos correspondan a clientes registrados.
 - **Decisión:** validar los códigos contra una base de datos de clientes. Si alguno no existe, se reporta para revisión antes de procesar las ventas.
 
-### Conclusión
-
-La revisión permitió identificar inconsistencias en los nombres de las ciudades, cantidades que requieren validación y códigos de clientes que deben contrastarse con un registro maestro. Estos controles ayudan a que los resultados de los análisis sean confiables.
-
 ---
 
-## Minireto 2: Pseudocódigo, pruebas y trazas
+## Minireto 2: Los números del día: recorrer, filtrar y acumular
 
-### 2.1 Plan en pseudocódigo
+### P2.1 Plan en pseudocódigo
 
 #### 1. `valorVenta(venta)`
 
 | Pregunta | Respuesta |
-|---|---|
+| --- | --- |
 | Qué recorro | Recibo un registro de una venta |
 | Condición | Ninguna |
 | Qué acumulo | Nada. Calculo cantidad × precio |
 | Valor inicial | No necesito |
 
-```
+```text
 INICIO
     recibir una venta
     calcular cantidad × precio
@@ -76,13 +76,13 @@ FIN
 #### 2. `totalVendido(ventas)`
 
 | Pregunta | Respuesta |
-|---|---|
+| --- | --- |
 | Qué recorro | Todas las ventas |
 | Condición | Ninguna |
 | Qué acumulo | El valor de cada venta |
 | Valor inicial | El total comienza en 0 |
 
-```
+```text
 INICIO
     iniciar total en 0
 
@@ -98,13 +98,13 @@ FIN
 #### 3. `unidadesVendidas(ventas)`
 
 | Pregunta | Respuesta |
-|---|---|
+| --- | --- |
 | Qué recorro | Todas las ventas |
 | Condición | Ninguna |
 | Qué acumulo | La cantidad de unidades de cada venta |
 | Valor inicial | Las unidades comienzan en 0 |
 
-```
+```text
 INICIO
     iniciar unidades en 0
 
@@ -119,13 +119,13 @@ FIN
 #### 4. `ventaMayor(ventas)`
 
 | Pregunta | Respuesta |
-|---|---|
+| --- | --- |
 | Qué recorro | Todas las ventas |
 | Condición | Comparo el valor de cada venta con el de la mayor encontrada hasta ese momento |
 | Qué acumulo | No acumulo una suma. Guardo el registro de la venta con mayor valor |
 | Valor inicial | La venta mayor comienza con el primer registro |
 
-```
+```text
 INICIO
     iniciar ventaMayor con la primera venta
 
@@ -145,13 +145,13 @@ FIN
 #### 5. `ticketPromedio(ventas)`
 
 | Pregunta | Respuesta |
-|---|---|
+| --- | --- |
 | Qué recorro | Todas las ventas |
 | Condición | Solo cuento las ventas con cantidad mayor que 0 |
 | Qué acumulo | El valor de las ventas válidas y cuántas ventas válidas hay |
 | Valor inicial | Total en 0 y cantidad de ventas válidas en 0 |
 
-```
+```text
 INICIO
     iniciar total en 0
     iniciar cantidadVentasValidas en 0
@@ -172,13 +172,13 @@ FIN
 #### 6. `ventasPorCiudad(ventas, ciudad)`
 
 | Pregunta | Respuesta |
-|---|---|
+| --- | --- |
 | Qué recorro | Todas las ventas |
 | Condición | Comparo la ciudad de cada venta con la recibida, ignorando mayúsculas y espacios sobrantes |
 | Qué acumulo | El valor de las ventas de la ciudad indicada |
 | Valor inicial | El total comienza en 0 |
 
-```
+```text
 INICIO
     iniciar total en 0
 
@@ -196,15 +196,15 @@ INICIO
 FIN
 ```
 
-### 2.2 Pruebas con tres entradas
+### P2.6 Pruebas con tres entradas
 
 | Función | Arreglo completo | Un elemento | Arreglo vacío |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `valorVenta` | 84.000 (venta del arreglo) | 26.000 (otra venta) | 0 (venta con cantidad 0) |
 | `totalVendido` | 985.000 | 84.000 | 0 |
 | `unidadesVendidas` | 21 | 2 | 0 |
-| `ventaMayor` | Venta id 10 (ver abajo) | Venta id 1 (ver abajo) | `undefined` |
-| `ticketPromedio` | 89.545  | 0 | 0 |
+| `ventaMayor` | Venta id 10 (ver abajo) | Venta id 1 (ver abajo) | 0 |
+| `ticketPromedio` | 89.545 | 0 | 0 |
 | `ventasPorCiudad` (Medellín) | 356.000 | 84.000 | 0 |
 
 Resultado de `ventaMayor` con el arreglo completo:
@@ -221,23 +221,23 @@ Resultado de `ventaMayor` con un elemento:
   ciudad: 'Medellín', cantidad: 2, precio: 42000 }
 ```
 
-### 2.3 Tablas de traza
+### P2.7 Tablas de traza
 
 #### Traza de `valorVenta(venta)`
 
 Multiplica la cantidad por el precio.
 
 | Entrada | Cantidad | Precio | Resultado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ventas[0]` | 2 | 42.000 | 84.000 |
 | `ventas[1]` | 1 | 26.000 | 26.000 |
 
 #### Traza de `totalVendido(ventas)`
 
-**Prueba 1: arreglo completo**
+**Prueba 1: arreglo completo:**
 
 | Iteración | Venta | Valor venta | Total acumulado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | 1 | 84.000 | 84.000 |
 | 2 | 2 | 26.000 | 110.000 |
 | 3 | 3 | 95.000 | 205.000 |
@@ -251,18 +251,18 @@ Multiplica la cantidad por el precio.
 | 11 | 11 | 95.000 | 907.000 |
 | 12 | 12 | 78.000 | 985.000 |
 
-**Prueba 2: un solo elemento**
+**Prueba 2: un solo elemento:**
 
 | Iteración | Venta | Valor venta | Total acumulado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | 1 | 84.000 | 84.000 |
 
 #### Traza de `unidadesVendidas(ventas)`
 
-**Prueba 1: arreglo completo**
+**Prueba 1: arreglo completo:**
 
 | Iteración | Venta | Cantidad | Unidades acumuladas |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | 1 | 2 | 2 |
 | 2 | 2 | 1 | 3 |
 | 3 | 3 | 1 | 4 |
@@ -276,20 +276,20 @@ Multiplica la cantidad por el precio.
 | 11 | 11 | 1 | 18 |
 | 12 | 12 | 3 | 21 |
 
-**Prueba 2: un solo elemento**
+**Prueba 2: un solo elemento:**
 
 | Iteración | Venta | Cantidad | Unidades acumuladas |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | 1 | 2 | 2 |
 
 #### Traza de `ventaMayor(ventas)`
 
 El acumulador es el registro con la venta de mayor valor encontrada.
 
-**Prueba 1: arreglo completo**
+**Prueba 1: arreglo completo:**
 
 | Iteración | Venta actual | Valor actual | Mayor encontrado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Inicial | Venta 1 | 84.000 | 84.000 |
 | 1 | Venta 1 | 84.000 | 84.000 |
 | 2 | Venta 2 | 26.000 | 84.000 |
@@ -306,10 +306,10 @@ El acumulador es el registro con la venta de mayor valor encontrada.
 
 Resultado: registro completo de la venta con ID 10.
 
-**Prueba 2: un solo elemento**
+**Prueba 2: un solo elemento:**
 
 | Iteración | Venta actual | Valor actual | Mayor encontrado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Inicial | Venta 1 | 84.000 | 84.000 |
 | 1 | Venta 1 | 84.000 | 84.000 |
 
@@ -319,10 +319,10 @@ Resultado: registro completo de la venta con ID 1.
 
 Solo cuenta ventas con cantidad mayor que cero.
 
-**Prueba 1: arreglo completo**
+**Prueba 1: arreglo completo:**
 
 | Venta | Cantidad | Valor venta | ¿Válida? | Total acumulado | Ventas válidas |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | 2 | 84.000 | Sí | 84.000 | 1 |
 | 2 | 1 | 26.000 | Sí | 110.000 | 2 |
 | 3 | 1 | 95.000 | Sí | 205.000 | 3 |
@@ -338,10 +338,10 @@ Solo cuenta ventas con cantidad mayor que cero.
 
 Operación final: 985.000 ÷ 11 = 89.545,45
 
-**Prueba 2: un solo elemento**
+**Prueba 2: un solo elemento:**
 
 | Venta | Cantidad | Valor venta | Total | Ventas válidas |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | 2 | 84.000 | 84.000 | 1 |
 
 Operación final: 84.000 ÷ 1 = 84.000
@@ -350,10 +350,10 @@ Operación final: 84.000 ÷ 1 = 84.000
 
 Ciudad buscada: Medellín.
 
-**Prueba 1: arreglo completo**
+**Prueba 1: arreglo completo:**
 
 | Venta | Ciudad | Valor venta | ¿Coincide? | Total acumulado |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Medellín | 84.000 | Sí | 84.000 |
 | 2 | Bogotá | 26.000 | No | 84.000 |
 | 3 | Cali | 95.000 | No | 84.000 |
@@ -367,19 +367,20 @@ Ciudad buscada: Medellín.
 | 11 | Medellín | 95.000 | Sí | 356.000 |
 | 12 | Bogotá | 78.000 | No | 356.000 |
 
-**Prueba 2: un solo elemento**
+**Prueba 2: un solo elemento:**
 
 | Venta | Ciudad | Valor venta | ¿Coincide? | Total acumulado |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Medellín | 84.000 | Sí | 84.000 |
 
 ---
 
-## Minireto 3: Funciones con métodos de arreglos
+## Minireto 3: Del ciclo al método: rankings y agrupaciones
 
 Para cada función se responde: qué recorro, qué filtro, qué transformo, qué acumulo y cómo agrupo.
 
 ### 1. `totalVendidoM(ventas)`
+
 - **Recorro:** todas las ventas con `reduce()`.
 - **Filtro:** nada, se procesan todos los registros.
 - **Transformo:** no transformo los registros; calculo el valor de cada venta (cantidad × precio).
@@ -387,6 +388,7 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 - **Agrupo:** no agrupo; un único acumulador guarda el total vendido.
 
 ### 2. `unidadesVendidasM(ventas)`
+
 - **Recorro:** todas las ventas con `reduce()`.
 - **Filtro:** nada, se procesan todos los registros.
 - **Transformo:** obtengo la cantidad de unidades de cada venta.
@@ -394,6 +396,7 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 - **Agrupo:** no agrupo; un único acumulador para el total de unidades.
 
 ### 3. `ventasPorCiudadM(ventas, ciudad)`
+
 - **Recorro:** todas las ventas con `filter()`, para revisar la ciudad de cada registro.
 - **Filtro:** las ventas cuya ciudad coincide con el parámetro, normalizando ambos textos para evitar diferencias de mayúsculas, minúsculas y tildes.
 - **Transformo:** no cambio la estructura de los registros; calculo el valor de cada venta con `valorVenta()`.
@@ -401,6 +404,7 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 - **Agrupo:** no agrupo por varias ciudades; selecciono una y sumo sus ventas.
 
 ### 4. `totalPorCiudad(ventas)`
+
 - **Recorro:** todas las ventas con `reduce()`.
 - **Filtro:** nada, se procesan todos los registros.
 - **Transformo:** el nombre de cada ciudad con `normalizarPalabra()`, para obtener una clave uniforme y evitar categorías duplicadas.
@@ -408,6 +412,7 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 - **Agrupo:** con un objeto acumulador; cada ciudad normalizada es una propiedad que guarda la suma de sus ventas.
 
 ### 5. `unidadesPorProducto(ventas)`
+
 - **Recorro:** todas las ventas con `reduce()`.
 - **Filtro:** nada, se procesan todos los registros.
 - **Transformo:** normalizo el nombre de cada producto para usarlo como clave.
@@ -415,6 +420,7 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 - **Agrupo:** con un objeto acumulador; cada producto normalizado guarda su total de unidades.
 
 ### 6. `topProductosPorValor(ventas, k)`
+
 - **Recorro:** todas las ventas con `reduce()`.
 - **Filtro:** no filtro ventas, pero valido que `k` sea un entero mayor que cero y al final tomo solo los primeros k productos.
 - **Transformo:** normalizo el nombre de cada producto como clave y uso `Object.entries()` para convertir el objeto en un arreglo de pares [producto, dinero generado].
@@ -423,16 +429,14 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 
 ---
 
-## Minireto 4: Errores encontrados (motor v0.1)
-
-**Fecha:** 2026-11-18
+## Minireto 4: Analítica v0.1 el primer reporte
 
 **Alcance de las pruebas:** se hicieron sobre `src/analitica.js` en dos estados, antes y después de las correcciones. Para observar los errores se usó un conjunto de 5 ventas diseñado para activarlos; los datos reales de `src/datos.js` no se modificaron.
 
 ### Error 1: Bogotá aparece dos veces
 
 | Campo | Detalle |
-|---|---|
+| --- | --- |
 | Síntoma | En el reporte de ventas por ciudad, Bogotá salía repetida como dos (o más) filas, con el total partido entre ellas. |
 | Entrada que lo produce | Ventas con la ciudad escrita distinto: "Bogotá", "Bogota", "BOGOTÁ", " bogotá" (con espacio al inicio). |
 | Hipótesis | Las claves del objeto de totales se toman tal cual vienen. Para JavaScript "Bogotá" y "Bogota" son textos distintos, y cada variante crea su propia clave. |
@@ -442,17 +446,14 @@ Para cada función se responde: qué recorro, qué filtro, qué transformo, qué
 
 **Resultados (`totalPorCiudad`):**
 
+```Antes   (3 claves): Medellin 356000 | Bogota 250000 | " bogota" 26000 | etc...
+Después (2 claves): Medellin 356000 | Bogota 276000 | etc...
 ```
-Antes   (3 claves): Bogota 270000 | bogota 90000 | Medellin 200000
-Después (2 claves): Bogota 360000 | Medellin 200000
-```
-
-La suma de las cuatro variantes (100000 + 20000 + 150000 + 90000 = 360000) queda en una sola clave `Bogota`.
 
 ### Error 2: El ticket promedio da NaN en un día sin ventas
 
 | Campo | Detalle |
-|---|---|
+| --- | --- |
 | Síntoma | Al filtrar un día sin ventas, el ticket promedio mostraba `NaN` en lugar de un número (según lo reportado por la gerente). |
 | Entrada que lo produce | Un arreglo vacío de ventas, por ejemplo `ventas.filter(v => v.fecha === "2026-09-07")` cuando ese día no existe en los datos. |
 | Hipótesis | El promedio divide el total entre la cantidad de ventas. Con cero ventas es 0 / 0, que en JavaScript da `NaN`. |
@@ -462,7 +463,7 @@ La suma de las cuatro variantes (100000 + 20000 + 150000 + 90000 = 360000) queda
 
 **Resultados:**
 
-```
+```text
 Cálculo directo, arreglo vacío:  0 / 0 -> NaN
 Día sin ventas (2026-09-07) -> []
 ticketPromedio antes:           null
@@ -472,29 +473,23 @@ Después, día con ventas (06-09): 90000   (270000 / 3 ventas)
 
 El promedio de un día vacío ya no produce `NaN` ni `null`: devuelve 0.
 
-**Decisión de diseño pendiente de confirmar con la gerente:** se devuelve 0 para un día sin ventas. Si prefiere ver un mensaje tipo "Sin ventas" en el reporte, eso se resuelve al imprimir, no en la función.
-
-### Conclusión
-
-Ninguno de los dos errores se presenta en v0.1. Cada uno quedó demostrado con una prueba que lo reproduce en el `analitica.js` anterior y muestra el resultado correcto en el corregido. Además, `verificar.js` corre completo con los datos reales: antes se detenía en la última línea porque `ventasDelDia` no estaba exportada ni importada, y ya lo está.
-
 ---
 
-# SEMANA 2
+## Dia 2
 
-## Minireto 5: Medición de operaciones
+## Minireto 5: ¿Cuánto cuesta cada reporte?
 
-**Funciones medidas:** `totalVendido`, `ventaMayor` y `totalPorCiudad`, cada una con su propio contador.
+**Funciones medidas:** `totalVendidoI`, `ventaMayorI` y `totalPorCiudadI`, cada una con su propio contador de visitas y comparaciones.
 
 - **Visita:** cada vez que la función llega a una venta del arreglo.
 - **Comparación:** cada vez que se evalúa una condición, aunque dé falso. El contador va antes del `if`, no dentro de su cuerpo.
 
-### Predicción (antes de medir)
+### P5.3 Predicción (antes de medir)
 
 Si n (cantidad de ventas) se multiplica por 10, las operaciones de cada función se multiplican por 10.
 
 | Función | Visitas | Comparaciones | Al pasar de n a 10n |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `totalVendido` | n | 0 | visitas ×10 |
 | `ventaMayor` | n | n | ambas ×10 |
 | `totalPorCiudad` | n | n | ambas ×10 |
@@ -503,12 +498,12 @@ Las tres recorren el arreglo una sola vez, sin ciclos anidados, así que el crec
 
 **Aclaración:** la condición se evalúa en todas las vueltas, pero su cuerpo no siempre se ejecuta. Con los datos actuales, `ventaMayor` entra al cuerpo 4 veces de 12 (cada nuevo máximo) y `totalPorCiudad` 4 veces de 12 (una por ciudad nueva). Eso no cambia el conteo de comparaciones.
 
-### Resultados
+### P5.4-6 Resultados
 
 (v = visitas, c = comparaciones)
 
 | n | `primeraVenta` | `totalVendido` | `ventaMayor` | `totalPorCiudad` |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 100 | v: 1, c: 0 | v: 100, c: 0 | v: 100, c: 100 | v: 100, c: 100 |
 | 1.000 | v: 1, c: 0 | v: 1.000, c: 0 | v: 1.000, c: 1.000 | v: 1.000, c: 1.000 |
 | 10.000 | v: 1, c: 0 | v: 10.000, c: 0 | v: 10.000, c: 10.000 | v: 10.000, c: 10.000 |
@@ -521,7 +516,8 @@ La predicción se cumplió: al multiplicar n por 10, las operaciones de las tres
 ### Clasificación
 
 | Función | Clase | Por qué |
-|---|---|---|
+|
+--- | --- | --- |
 | `primeraVenta` | **O(1)** | Accede directamente a `ventas[0]`. Siempre hace 1 visita, sin importar si n es 100 o 100.000. |
 | `totalVendido` | **O(n)** | Un solo recorrido con `reduce`. Una visita por venta. |
 | `ventaMayor` | **O(n)** | Un solo recorrido. Por cada venta hace una visita y una comparación (2n operaciones). Las constantes no cuentan en Big O. |
@@ -535,32 +531,32 @@ El costo depende de cuántas veces se toca cada elemento, no de cuántas operaci
 
 ---
 
-## Minireto 6: Complejidad de `clientesRecurrentes`
+## Minireto 6: El reporte se volvio lento
 
-### 6.1 Traza con 5 ventas
+### P6.2 Traza con 5 ventas
 
 Clientes del arreglo de prueba: `[C01, C02, C01, C03, C02]` (posiciones 0 a 4).
 
 | i | Cliente i | j que recorre | Coincidencias | Comparaciones | `recurrentes` |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 0 | C01 | 1, 2, 3, 4 | j=2 (C01): no estaba, se agrega | 4 | [C01] |
 | 1 | C02 | 2, 3, 4 | j=4 (C02): no estaba, se agrega | 3 | [C01, C02] |
 | 2 | C01 | 3, 4 | ninguna | 2 | [C01, C02] |
 | 3 | C03 | 4 | ninguna | 1 | [C01, C02] |
 | 4 | C02 | (ninguna) | no hay posiciones posteriores | 0 | [C01, C02] |
 
-**Total de comparaciones de cliente: 4 + 3 + 2 + 1 + 0 = 10**
+**Total de comparaciones de cliente: 4 + 3 + 2 + 1 + 0 = 10.**
 
 Resultado: `[C01, C02]`. C03 no aparece porque compró una sola vez.
 
-### 6.2 Generalización
+### Generalización
 
 Para cada posición i, el ciclo interno compara con las posiciones i+1 hasta n-1, es decir, hace (n - 1 - i) comparaciones. Sumando todas las vueltas:
 
 (n-1) + (n-2) + ... + 1 + 0 = **n(n-1)/2**
 
 | n | Comparaciones |
-|---|---|
+| --- | --- |
 | 5 | 10 |
 | 100 | 4.950 |
 | 1.000 | 499.500 |
@@ -568,26 +564,30 @@ Para cada posición i, el ciclo interno compara con las posiciones i+1 hasta n-1
 
 n(n-1)/2 = n²/2 - n/2. Big O descarta la constante (½) y el término menor (-n/2), así que la función es **O(n²)**: si n se multiplica por 10, las comparaciones se multiplican por ~100.
 
-**Observaciones**
+**Observaciones.**
+
 - La cantidad de comparaciones depende solo de n, no de los datos. Con clientes repetidos o todos distintos, el ciclo interno hace las mismas n(n-1)/2 comparaciones.
 - `recurrentes.includes(...)` solo se ejecuta cuando hay coincidencia (cortocircuito de `&&`), así que no entra en este conteo. Puede agregar trabajo extra, pero no cambia el orden de crecimiento.
 - Esto explica por qué con el historial anual la función "se quedó pensando": con n grande, el trabajo crece al cuadrado.
 
-### 6.3 Tiempos de ejecución (`console.time` / `console.timeEnd`)
+### P6.3 Tiempos de ejecución (`console.time` / `console.timeEnd`)
 
 | n | Tiempo | Factor vs. fila anterior |
-|---|---|---|
+| --- | --- | --- |
 | 1.000 | 5,976 ms | n/a |
 | 2.000 | 12,8 ms | ×2,1 |
 | 4.000 | 50,258 ms | ×3,9 |
 | 8.000 | 243,194 ms | ×4,8 |
 | 16.000 | 1,163 s | ×4,8 |
 
+### P6.4 ¿Que pasa si se duplica?
+
 **Observación:** al duplicar n, el tiempo no se duplica (como pasaría en O(n)), sino que se multiplica por un valor cercano a 4. De 1.000 a 2.000 solo se duplica, pero de ahí en adelante crece entre ×3,9 y ×4,8: los últimos saltos quedan un poco por encima de 4, entre cuadruplicarse y quintuplicarse.
 
 **Relación con O(n²):** en un algoritmo cuadrático, T(2n) / T(n) = (2n)² / n² = 4. Duplicar la entrada cuadruplica el número de operaciones. Los datos medidos siguen ese patrón, así que el algoritmo es consistente con O(n²), típica de dos ciclos anidados.
 
-**Por qué los factores no son exactamente 4**
+**Por qué los factores no son exactamente 4:**
+
 - **Primera fila (×2,1):** con n pequeño pesan más el calentamiento del motor, la compilación JIT y el ruido de la medición que el trabajo real.
 - **Últimas filas (×4,8):** con arreglos grandes entran en juego la memoria caché y el recolector de basura, que añaden un costo extra a cada duplicación.
 
@@ -595,11 +595,12 @@ Big O describe la tendencia cuando n crece, no una igualdad exacta en cada medic
 
 **Conclusión:** el tiempo crece de forma cuadrática. Con n = 16.000 ya supera 1 segundo y, con 10 veces más datos, tardaría unas 100 veces más. Por eso este enfoque no escala, y una alternativa con `Map` o `Set` (que baja la detección de duplicados a O(n)) es mucho más eficiente.
 
-### 6.4 Estimación para 100.000 y 1.000.000 de ventas
+### P6.5 Estimación para 100.000 y 1.000.000 de ventas
 
 **Regla:** en una función O(n²), si n se multiplica por k, el tiempo se multiplica por k × k.
 
-**n = 100.000**
+**n = 100.000:**
+
 - Punto de partida: n = 16.000 tardó 1,163 s.
 - 100.000 / 16.000 = 6,25, así que n se multiplica por 6,25.
 - El tiempo se multiplica por 6,25 × 6,25 ≈ 39.
@@ -607,7 +608,8 @@ Big O describe la tendencia cuando n crece, no una igualdad exacta en cada medic
 
 Como la estimación es menor a 2 minutos, se ejecutó. El tiempo medido fue **45,23 s**, casi igual a lo estimado, lo que confirma O(n²).
 
-**n = 1.000.000**
+**n = 1.000.000:**
+
 - 1.000.000 / 16.000 = 62,5, así que n se multiplica por 62,5.
 - El tiempo se multiplica por 62,5 × 62,5 ≈ 3.900.
 - 1,163 s × 3.900 ≈ 4.500 s ≈ **75 minutos**.
@@ -615,20 +617,20 @@ Como la estimación es menor a 2 minutos, se ejecutó. El tiempo medido fue **45
 Como la estimación supera los 2 minutos, no se ejecutó.
 
 | n | Tiempo | Cómo se obtuvo |
-|---|---|---|
+| --- | --- | --- |
 | 16.000 | 1,163 s | Medido |
 | 100.000 | 45,23 s | Estimado ≈ 45 s y luego medido |
 | 1.000.000 | ≈ 75 min | Solo estimado |
 
 **Observación:** al pasar de 100.000 a 1.000.000 de ventas (10 veces más datos), el tiempo se multiplica por 10 × 10 = 100: de menos de 1 minuto a más de 1 hora. Con una función cuadrática, el reporte se vuelve inviable cuando los datos crecen.
 
-### 6.5 Costo oculto de `includes`
+### P6.6 Costo oculto de `includes`
 
 `recurrentes.includes` también recorre un arreglo, así que es un ciclo escondido dentro de los dos ciclos de las comparaciones. En el peor caso (muchas coincidencias y un arreglo `recurrentes` muy grande), cada comparación cuesta hasta n pasos extra, y la complejidad sube de O(n²) a **O(n³)**.
 
 En la práctica, `recurrentes` solo guarda clientes distintos y en nuestros datos es pequeño (3 clientes), por lo que `includes` cuesta casi un paso constante y el tiempo medido sigue el patrón de O(n²). Si el negocio tuviera miles de clientes recurrentes distintos, este costo oculto se notaría y el reporte sería aún más lento.
 
-### 6.6 Conclusión para la gerente
+### P6.7 Conclusión para la gerente
 
 Gerente, el reporte de clientes recurrentes se vuelve lento por la forma en que la función busca. Toma la primera venta y la compara con todas las demás para ver si ese cliente aparece en otra venta. Además, revisa si ese cliente ya está en la lista de clientes recurrentes. Luego pasa a la segunda venta y repite todo, y así sucesivamente hasta terminar con todas las ventas.
 
@@ -642,7 +644,7 @@ Por eso el reporte funciona bien con pocas ventas, pero se vuelve inviable cuand
 
 ## Minireto 7: Análisis de recursos (tiempo y espacio)
 
-### 7.1 Recorridos, arreglos creados, tiempo y espacio
+### P7.4 Recorridos, arreglos creados, tiempo y espacio
 
 #### Traza con 4 ventas
 
@@ -651,7 +653,7 @@ Ventas de ejemplo: V1 (Medellín), V2 (Cali), V3 (Medellín), V4 (Bogotá). Se b
 **Versión encadenada (`totalCiudadCadena`)**
 
 | Paso | Qué hace | Elementos que recorre | Arreglo nuevo |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1. `map` (normalizar) | Crea una copia de cada venta con la ciudad normalizada | 4 (V1, V2, V3, V4) | Sí, de 4 elementos |
 | 2. `filter` | Deja solo las de Medellín | 4 | Sí, de 2 elementos (V1, V3) |
 | 3. `map` (`valorVenta`) | Calcula el valor de cada venta que quedó | 2 | Sí, de 2 elementos |
@@ -662,7 +664,7 @@ Total: **4 recorridos** y **3 arreglos nuevos**.
 **Versión de una pasada (`totalCiudadUnaPasada`)**
 
 | Venta | Qué hace | `total` |
-|---|---|---|
+| --- | --- | --- |
 | V1 | Normaliza, es de Medellín, suma | valor(V1) |
 | V2 | Normaliza, no es de Medellín, no suma | sin cambio |
 | V3 | Normaliza, es de Medellín, suma | valor(V1) + valor(V3) |
@@ -673,19 +675,21 @@ Total: **1 recorrido** y **0 arreglos nuevos** (solo usa `total`, `ciudadNor` y 
 #### Generalización con n ventas (peor caso: todas son de Medellín)
 
 | | Recorridos | Arreglos nuevos | Pasos aprox. | Tiempo | Espacio extra |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Cadena | 4 | 3 (de tamaño n) | 4n | O(n) | 3n → O(n) |
 | Una pasada | 1 | 0 | n | O(n) | O(1) |
 
-**Observaciones**
+**Observaciones:**
+
 - La versión encadenada no modifica las ventas originales: el primer `map` crea un objeto nuevo por venta. Esto cuesta algo más de memoria, pero sigue siendo O(n) y evita efectos secundarios.
 - En la versión de una pasada, `valorVenta` se calcula solo para las ventas de Medellín (dentro del `if`), lo que evita trabajo innecesario.
 
 **Conclusión:** ambas versiones son O(n) en tiempo: si las ventas se duplican, el tiempo también se duplica (no se cuadruplica, como pasaba con `clientesRecurrentes`). La diferencia está en el espacio: la cadena crea arreglos intermedios que crecen con n, mientras que la de una pasada usa memoria fija. Además, la de una pasada hace menos trabajo por venta, aunque Big O no distingue esa diferencia.
 
-### 7.2 ¿Por qué ambas son O(n) aunque una recorra el arreglo cuatro veces?
+### P7.5 ¿Por qué ambas son O(n) aunque una recorra el arreglo cuatro veces?
 
-**Conteo de pasos (peor caso)**
+**Conteo de pasos (peor caso):**
+
 - Cadena: n + n + n + n = **4n** pasos.
 - Una pasada: **n** pasos.
 
@@ -694,21 +698,21 @@ Total: **1 recorrido** y **0 arreglos nuevos** (solo usa `total`, `ciudadNor` y 
 **Por qué tiene sentido:** si las ventas se duplican, la cadena pasa de 4n a 8n pasos (el doble) y la versión de una pasada pasa de n a 2n pasos (también el doble). Ambas crecen al mismo ritmo, de forma lineal. Recorrer el arreglo 4 veces solo hace la curva más empinada desde el inicio, pero no cambia su forma.
 
 | n | Cadena (4n) | Una pasada (n) | Al duplicar n |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1.000 | 4.000 | 1.000 | |
 | 2.000 | 8.000 | 2.000 | ×2 en ambas |
 | 4.000 | 16.000 | 4.000 | ×2 en ambas |
 
 **Conclusión:** cuatro recorridos es una cantidad fija que no depende de n, por eso Big O la elimina como constante y ambas versiones quedan en O(n) de tiempo. La de una pasada sigue siendo algo más rápida en la práctica, pero Big O no distingue esa diferencia, solo cómo crece el tiempo al aumentar n.
 
-### 7.3 Complejidad espacial de las funciones del motor
+### P7.6 Complejidad espacial de las funciones del motor
 
 **Criterio:** se cuenta solo la memoria extra que crea la función (incluido lo que devuelve), no los datos que ya recibe. Los contadores numéricos, aunque crezcan hasta n, ocupan siempre el mismo espacio.
 
 #### O(1): memoria adicional constante
 
 | Función | Por qué |
-|---|---|
+| --- | --- |
 | `valorVenta` | Calcula y devuelve un número |
 | `totalVendido`, `unidadesVendidas` | Una variable acumuladora |
 | `totalVendidoM`, `unidadesVendidasM` | `reduce` con acumulador numérico |
@@ -723,7 +727,7 @@ Total: **1 recorrido** y **0 arreglos nuevos** (solo usa `total`, `ciudadNor` y 
 #### O(n): proporcional a los datos
 
 | Función | Por qué |
-|---|---|
+| --- | --- |
 | `ventasPorCiudadM` | `filter` crea un arreglo de hasta n ventas |
 | `ventasDelDia` | `acc` guarda las ventas de esa fecha (hasta n) |
 | `totalCiudadCadena` | Tres arreglos intermedios de tamaño n |
@@ -734,7 +738,7 @@ Total: **1 recorrido** y **0 arreglos nuevos** (solo usa `total`, `ciudadNor` y 
 #### Proporcional a las claves distintas: O(c) u O(p)
 
 | Función | Espacio | Por qué |
-|---|---|---|
+| --- | --- | --- |
 | `totalPorCiudad`, `totalPorCiudadI` | O(c) | Un objeto con una clave por ciudad distinta, no por venta |
 | `unidadesPorProducto` | O(p) | Un objeto con una clave por producto distinto |
 | `topProductosPorvalor` | O(p), no O(k) | Construye el objeto con todos los productos, crea el arreglo de `Object.entries` y ordena todo antes del `slice(0, k)` |
@@ -742,9 +746,11 @@ Total: **1 recorrido** y **0 arreglos nuevos** (solo usa `total`, `ciudadNor` y 
 
 En el peor caso teórico (todas las claves distintas), c y p llegan a n, así que formalmente estas funciones son O(n). En la práctica, con pocas ciudades, productos y clientes, usan muy poca memoria.
 
-**Los dos casos que pedía el ejercicio**
-- **`totalPorCiudad`:** su objeto crece con la cantidad de ciudades distintas, no con la cantidad de ventas. Con 1.000.000 de ventas y 5 ciudades, tiene 5 claves.
-- **`topProductosPorValor`:** aunque devuelva solo k elementos, internamente guarda todos los productos distintos. Que el resultado sea pequeño no significa que la memoria usada también lo sea.
+### Los dos casos que pedía el ejercicio
+
+- `totalPorCiudad`: su objeto crece con la cantidad de ciudades distintas, no con la cantidad de ventas. Con 1.000.000 de ventas y 5 ciudades, tiene 5 claves.
+
+- `topProductosPorValor`: aunque devuelva solo k elementos, internamente guarda todos los productos distintos. Que el resultado sea pequeño no significa que la memoria usada también lo sea.
 
 **Espacio y tiempo son cosas distintas:** `clientesRecurrentes` usa poca memoria (O(c)), pero es O(n²) en tiempo. `totalCiudadCadena` y `totalCiudadUnaPasada` son ambas O(n) en tiempo y se diferencian en el espacio: O(n) la cadena y O(1) la de una pasada.
 
@@ -752,10 +758,10 @@ En el peor caso teórico (todas las claves distintas), c y p llegan a n, así qu
 
 **Versión elegida:** `totalCiudadUnaPasada`.
 
-**Justificación por recursos**
+### Justificación por recursos
 
 | | Cadena | Una pasada |
-|---|---|---|
+| --- | --- | --- |
 | Recorridos | 4 | 1 |
 | Arreglos nuevos | 3 (de tamaño n) | 0 |
 | Tiempo | O(n) | O(n) |
@@ -763,46 +769,31 @@ En el peor caso teórico (todas las claves distintas), c y p llegan a n, así qu
 
 Ambas tienen el mismo tiempo en Big O, pero la de una pasada hace menos trabajo por venta y no crea arreglos ni objetos intermedios, así que su memoria no crece con los datos. Con 1.000.000 de ventas, la cadena crearía varios arreglos de ese tamaño, y la de una pasada solo usa tres variables.
 
-**Justificación por legibilidad**
+### Justificación por legibilidad
 
 La cadena (`map`, `filter`, `map`, `reduce`) se lee como una receta, pero es más difícil de seguir paso a paso y hay que fijarse en qué arreglo intermedio tiene cada paso. La de una pasada se lee de arriba abajo con un solo ciclo: normaliza, compara y suma. En este caso la más simple en recursos también es la más fácil de seguir, así que no hay que sacrificar una por la otra.
 
 **Decisión:** se deja `totalCiudadUnaPasada` porque tiene menor uso de memoria (O(1) frente a O(n)), hace un solo recorrido y es más fácil de leer.
 
-## Revisión del informe
+## Minireto 8: Revision de compañero (Juan David Henao)
 
-**Fuente de la revisión:** borrador preparado con ayuda de Claude, pendiente de validar con un compañero de clase.
+1. Me gustó que explicaste cómo calculaste los tiempos estimados para *1.000.000 de ventas*, porque así entiendo de dónde salen los resultados.
 
-### Aspectos positivos
+2. La clasificación de riesgos está bien hecha, ya que me permite identificar cuáles funciones pueden presentar problemas cuando aumenten las ventas.
 
-- La conclusión para la gerente explica la lentitud con una comparación cotidiana y números concretos (1 s, 45 s, más de 1 hora).
-- Cada afirmación de complejidad está respaldada por una medición o por un conteo de operaciones.
-- El análisis separa bien el tiempo del espacio (por ejemplo, `clientesRecurrentes` usa poca memoria pero mucho tiempo).
+*Recomendación:*
 
-### Observaciones
+Podrías agregar una pequeña conclusión al final del informe explicando qué aprendiste sobre el rendimiento y qué mejoras consideras más importantes para el proyecto.
 
-1. **`totalCiudadCadena` quedó sin proyección.** En el Minireto 8 la fila aparece como "pendiente", y la medición de 10,9 s con 10.000 ventas no es coherente con una función O(n).
-2. **El tiempo de `ventaMayor` parece demasiado bajo.** 0,0045 ms con 10.000 ventas es mucho menos que `totalVendido`, que hace un trabajo parecido, y la proyección se apoya en ese dato.
-3. **La proyección mezcla dos tamaños de medición.** Los reportes lineales se midieron con 10.000 ventas y `clientesRecurrentes` con 16.000 y 100.000, y el lector puede no entender por qué.
-4. **Posible inconsistencia en el Minireto 2.** La traza de `ticketPromedio` divide entre las ventas válidas (985.000 ÷ 11), pero la versión del código que se usó después divide entre las unidades vendidas. Conviene confirmar que la bitácora describe el código actual.
+.Puedes probar escribiendo el codigo en ingles, para mejorar y acostumbrarse al lenguaje
 
-### Respuestas a las observaciones
+## Minireto 9: Optimización de `clientesRecurrentes` con `Set` y `Map`
 
-**Observación 1: aceptada.** Se trata de un error de código: en el primer `map` se escribió `...ventas` en lugar de `...venta`, así que cada venta copiaba el arreglo completo y la función se volvía O(n²). Se debe corregir, medir de nuevo y completar la fila del Minireto 8. Mientras tanto, la fila queda marcada como pendiente y no se proyecta con un dato inválido.
-
-**Observación 2: aceptada.** Se dejó una nota de cautela en las observaciones del Minireto 8. Para confirmarlo se repetirá la medición con más corridas y con 100.000 ventas, y si el tiempo sigue siendo muy bajo se documentará como posible optimización del motor.
-
-**Observación 3: aceptada, sin cambios en los datos.** El Minireto 8.3 ya aclara que `clientesRecurrentes` usa las mediciones del Minireto 6. No se repitieron con 10.000 ventas porque ya existían tres tamaños medidos (16.000, 100.000 y los anteriores) y con ellos se verificó la proyección desde dos bases distintas.
-
-**Observación 4: pendiente de verificar.** Se revisará el código actual de `ticketPromedio` contra la traza del Minireto 2. Si no coinciden, se corregirá la que esté desactualizada.
-
-## Minireto 9 (Semana 1): Optimización de `clientesRecurrentes` con `Set` y `Map`
-
-### 9.1 Objetivo
+### Objetivo
 
 Aplicar el plan de optimización: reemplazar la comparación de cada venta con todas las siguientes por un **registro de los clientes que ya aparecieron**, para recorrer las ventas una sola vez. Se implementan dos versiones y se comparan con la original.
 
-### 9.2 Versiones implementadas
+### Versiones implementadas
 
 **Con `Set`:** guarda los clientes vistos y los recurrentes. Si un cliente ya estaba en vistos, es recurrente.
 
@@ -846,7 +837,7 @@ function comprasPorClientes(ventas) {
 
 Tanto `Set` como `Map` funcionan con tablas hash, por eso preguntar si un cliente ya existe no obliga a recorrer nada. El espacio sigue siendo O(c), con c los clientes distintos, pero ahora se guardan todos los clientes y no solo los recurrentes.
 
-### 9.3 Mediciones
+### P9.5 Mediciones
 
 Se midió con `console.time` y `console.timeEnd`, una corrida por tamaño. La original solo se corrió hasta 100.000, que ya tarda unos 46 segundos.
 
@@ -856,14 +847,6 @@ Se midió con `console.time` y `console.timeEnd`, una corrida por tamaño. La or
 | 10.000 | 368,175 ms | 7,06 ms | 5,302 ms |
 | 100.000 | 45,939 s | 57,179 ms | 57,794 ms |
 
-**Cuánto crece el tiempo al multiplicar n por 10:**
-
-| Versión | De 1.000 a 10.000 | De 10.000 a 100.000 | Esperado |
-| --- | ---: | ---: | --- |
-| Original | × 60 | × 125 | × 100 (O(n²)) |
-| `Set` | × 15 | × 8 | × 10 (O(n)) |
-| `Map` | × 11 | × 11 | × 10 (O(n)) |
-
 **Cuántas veces más rápida es cada versión que la original:**
 
 | n | `Set` | `Map` |
@@ -872,7 +855,7 @@ Se midió con `console.time` y `console.timeEnd`, una corrida por tamaño. La or
 | 10.000 | ≈ 52 veces | ≈ 69 veces |
 | 100.000 | ≈ 803 veces | ≈ 795 veces |
 
-### 9.4 Análisis
+### Análisis
 
 - **La original crece al cuadrado.** Al multiplicar n por 10, el tiempo se multiplica por un valor cercano a 100, igual que en el Minireto 6.
 - **`Set` y `Map` crecen en línea recta.** Al multiplicar n por 10, el tiempo se multiplica por un valor cercano a 10.
@@ -886,7 +869,7 @@ Se midió con `console.time` y `console.timeEnd`, una corrida por tamaño. La or
 | `Set` | ≈ 0,57 s |
 | `Map` | ≈ 0,58 s |
 
-### 9.5 Intercambio entre tiempo y memoria
+### P9.6 Intercambio entre tiempo y memoria
 
 La solución nueva **gasta algo más de memoria para ahorrar muchísimo tiempo**.
 
@@ -908,19 +891,54 @@ c es la cantidad de clientes distintos.
 
 **Diferencia entre las dos versiones.** `Set` usa dos conjuntos y `Map` uno solo, que guarda además cuántas compras hizo cada cliente. En Big O es lo mismo (O(c)), y a cambio `Map` aporta más información.
 
-### 9.6 Limitaciones de la medición
+### Limitaciones de la medición
 
 - **El tiempo incluye `generarVentas`.** Cada medición genera las ventas dentro del cronómetro. En la original eso casi no se nota, porque el tiempo lo domina el algoritmo cuadrático. En `Set` y `Map` sí pesa, y es probable que gran parte de esos 57 ms sea generar las ventas. Por eso la mejora real es mayor que la de la tabla, y los tiempos de `Set` y `Map` son una cota superior.
 - **Una sola corrida por tamaño.** Con tiempos tan pequeños (0,4 ms) el calentamiento del motor y el ruido pesan, y por eso el factor de 1.000 a 10.000 en `Set` (× 15) sale mayor que 10.
 - **Las proyecciones son estimaciones** a partir del patrón de crecimiento, no mediciones con 1.000.000 de ventas.
 
-### 9.7 Conclusión
+## Minireto 10: Clasificación de `complejidad algoritmica` de tres funciones
 
-Guardar los clientes que ya aparecieron evita volver a buscarlos en cada comparación, y baja `clientesRecurrentes` de O(n²) a O(n). Con 100.000 ventas, el reporte pasa de casi 46 segundos a menos de 60 milisegundos, y con 1.000.000 pasaría de más de una hora a menos de un segundo. `Set` y `Map` rinden igual, así que la elección depende de lo que se necesite: `Map` además guarda cuántas compras hizo cada cliente.
+### P10.2 Pruebas y traza de `comboRegalo`
 
-## Minireto 10 (Semana 1): Clasificación de `complejidad algoritmica` de tres funciones.
+Se probaron diferentes valores para verificar que la función recorra los pares correctamente y retorne la combinación cuando existe:
 
-### Pruebas y traza de `comboRegaloMap`
+| Valor objetivo | Resultado esperado |
+| --- | --- |
+| $87.000 | Origen Huila 500 g + Origen Sierra 500 g |
+| $61.000 | Origen Nariño 250 g + Taza de cerámica |
+| $7.000 | `null` |
+
+#### Traza para `valor = 87.000`
+
+La función recorre los productos mediante dos ciclos `for`. El segundo ciclo comienza en `j = i + 1`, por lo que no se compara un producto consigo mismo ni se repiten pares.
+
+| `i` | `j` | Precios comparados | Suma | ¿Coincide? |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 26.000 + 42.000 | 68.000 | No |
+| 0 | 2 | 26.000 + 45.000 | 71.000 | No |
+| 0 | 3 | 26.000 + 18.000 | 44.000 | No |
+| 0 | 4 | 26.000 + 35.000 | 61.000 | No |
+| 0 | 5 | 26.000 + 79.000 | 105.000 | No |
+| 0 | 6 | 26.000 + 95.000 | 121.000 | No |
+| 0 | 7 | 26.000 + 120.000 | 146.000 | No |
+| 1 | 2 | 42.000 + 45.000 | **87.000** | **Sí** |
+
+#### Complejidad
+
+La función utiliza dos ciclos `for` anidados. En el peor caso, puede comparar todos los pares posibles:
+
+```text
+n(n - 1) / 2
+```
+
+Por lo tanto, su complejidad temporal es: **O(n²)**
+
+La función no crea estructuras adicionales que crezcan con la cantidad de productos, por lo que su complejidad espacial es: **O(1)**
+
+Aunque puede terminar antes si encuentra una combinación al principio, para clasificar la complejidad se considera el peor caso.
+
+### P10.4 Pruebas y traza de `comboRegaloMap`
 
 | Valor | Resultado |
 | ---: | --- |
@@ -942,11 +960,11 @@ Resultado: `{ productoUno: "Origen Sierra 500 g", productoDos: "Origen Huila 500
 
 La función termina en el paso 3 sin revisar los otros 5 productos. Cada producto se consulta una sola vez, por eso es O(n) en tiempo, frente a O(n²) de la fuerza bruta.
 
-#### Clasificación de `complejidad algoritmica` de tres funciones.
+### P10.7 Clasificación de `complejidad algoritmica` de tres funciones
 
 Función **comboRegaloMap(productos):**
 
-```
+```text
 Complejidad temporal: O(n) -> Solo hace un recorrido.
 
 Complejidad espacial: En el peor caso O(n), tiende a O(1) -> Genera un diccionario de la clase Map del tamaño de los precios sin repeticiones.
@@ -954,7 +972,7 @@ Complejidad espacial: En el peor caso O(n), tiende a O(1) -> Genera un diccionar
 
 Función **productoEstrellaPorCiudad(ventas):**
 
-```
+```text
 Complejidad temporal: O(n) -> Dos recorridos de O(n) que equivalena a 2 O(n), eliminando la constante tenemos O(n).
 
 Complejidad espacial: En el peor caso O(n) -> Genera un diccionario de la clase Map del tamaño de la cantidad de ciudades con un Map anidado.
@@ -962,17 +980,29 @@ Complejidad espacial: En el peor caso O(n) -> Genera un diccionario de la clase 
 
 Función **primerClienteUnico(ventas):**
 
-```
+```text
 Complejidad temporal: O(n) -> Dos recorridos de O(n) que equivalen a 2 O(n), eliminando la constante tenemos O(n).
 
 Complejidad espacial: En el peor caso O(n) -> Genera un diccionario de la clase Map del tamaño de la cantidad de clientes.
 ```
 
-## Minireto 11 (Semana 1): La `mejor racha` y el `presupuesto exacto`
+## Minireto 11: La `mejor racha` y el `presupuesto exacto`
 
-### Complejidad **mejorSemanaBruta(dias, k):** Dos ciclos anidados -> O(n * K) pero O(n^2) en el peor de los casos. 
+### P11.1 Complejidad **mejorSemanaBruta(dias, k):** Dos ciclos anidados -> O(n * K) pero O(n^2) en el peor de los casos
 
-### 11.3 Comprobación y tiempos (k = 7)
+### P11.3 Primeras tres posiciones de la ventana
+
+Para `k = 7`, se calculan las primeras tres ventanas:
+
+| Posición | Días incluidos | Total |
+| --- | --- | --- |
+| 0 | 320, 410, 280, 390, 510, 620, 700 | **3.230** |
+| 1 | 410, 280, 390, 510, 620, 700, 300 | **3.210** |
+| 2 | 280, 390, 510, 620, 700, 300, 290 | **3.090** |
+
+La ventana se desliza un día a la vez: se **resta el día que sale** y se **suma el nuevo día que entra**, evitando recalcular toda la suma.
+
+### P11.4 Comprobación y tiempos (k = 7)
 
 | Datos | `mejorSemanaBruta` | `mejorSemana` | ¿Coinciden? |
 | --- | --- | --- | :---: |
@@ -984,27 +1014,9 @@ Complejidad espacial: En el peor caso O(n) -> Genera un diccionario de la clase 
 | Septiembre | 0,733 ms | 0,323 ms | ≈ 2,3 |
 | 100.000 días | 1,971 ms | 0,735 ms | ≈ 2,7 |
 
-La comprobación detectó un error en la fuerza bruta: el ciclo usaba `i < dias.length - k` y no revisaba la última semana, así que devolvía 3.660 (índice 22) en lugar de 3.670 (índice 23). Se corrigió con `i <= dias.length - k`.
-
 La ventana deslizante tarda entre 2 y 3 veces menos. La diferencia es moderada porque k es pequeño: con k = 7 la fuerza bruta hace 7 sumas por semana y la ventana hace una. Como la fuerza bruta es O(n · k) y la ventana O(n), la diferencia crece al aumentar k. Cada tiempo es de una sola corrida, así que tiene algo de ruido.
 
-### 11.4 Comprobación y tiempos (k = 4)
-
-| Datos | `mejorSemanaBruta` | `mejorSemana` | ¿Coinciden? |
-| --- | --- | --- | :---: |
-| Septiembre (`ventasDiarias`) | `{ maximo: 2460, indice: 24, valor: 500 }` | `{ maximo: 2460, indice: 24, valor: 500 }` | Sí |
-| 100.000 días al azar | `{ maximo: 3918, indice: 98007, valor: 993 }` | `{ maximo: 3918, indice: 98007, valor: 993 }` | Sí |
-
-| Datos | `mejorSemanaBruta` | `mejorSemana` |
-| --- | ---: | ---: |
-| Septiembre | 0,602 ms | 0,316 ms |
-| 100.000 días | 1,542 ms | 0,776 ms |
-
-Las dos versiones devuelven la misma mejor semana en ambos casos, y la ventana deslizante tarda cerca de la mitad del tiempo.
-
-Con k = 4 la diferencia es de solo unas 2 veces, porque la fuerza bruta hace n · 4 sumas y la ventana hace n. Como la fuerza bruta es O(n · k), la diferencia crece al aumentar k. Cada tiempo es de una sola corrida, así que tiene algo de ruido.
-
-### 11.6 Pruebas y traza de `parMasCercano`
+### P11.6 Pruebas y traza de `parMasCercano`
 
 | Presupuesto | Resultado | Suma |
 | ---: | --- | ---: |
@@ -1028,7 +1040,7 @@ Precios ordenados de menor a mayor (posiciones 0 a 7): 18.000, 26.000, 35.000, 4
 
 Los punteros se cruzan (`izq` llega a 4, igual que `der`) y termina. Resultado: 18.000 + 79.000 = 97.000, con 7 pasos en lugar de revisar las 28 parejas.
 
-### 11.7 Clasificación de la complejidad
+### P11.7 Clasificación de la complejidad
 
 | Función | Tiempo | Espacio | Por qué |
 | --- | --- | --- | --- |
@@ -1036,4 +1048,5 @@ Los punteros se cruzan (`izq` llega a 4, igual que `der`) y termina. Resultado: 
 | `mejorSemana` | O(n) | O(1) | Un solo recorrido: suma el día que entra y resta el que sale |
 | `parMasCercano` | O(n log n) | O(n) | Ordenar cuesta O(n log n), el recorrido con dos punteros cuesta O(n) y la copia del arreglo ocupa O(n) |
 
-**Costo de ordenar:** en `parMasCercano`, el recorrido con dos punteros es lineal, pero ordenar los precios cuesta O(n log n). Al sumar ambos domina el término de mayor crecimiento, por lo que la función completa es O(n log n). Aun así es mejor que probar todas las parejas (O(n²)). Si los precios llegaran ya ordenados, el costo bajaría a O(n).
+**Costo de ordenar:**
+En `parMasCercano`, el recorrido con dos punteros es lineal, pero ordenar los precios cuesta O(n log n). Al sumar ambos domina el término de mayor crecimiento, por lo que la función completa es O(n log n). Aun así es mejor que probar todas las parejas (O(n²)). Si los precios llegaran ya ordenados, el costo bajaría a O(n).

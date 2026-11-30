@@ -1,10 +1,12 @@
 const { ventas } = require("./datos");
 
 const valorVenta = (venta) => {
+    if(!venta) return 0;
     return venta.cantidad * venta.precio;
 };
 
 const totalVendido = (ventas) => {
+    if(!ventas.length) return 0
     let total = 0;
     for (const venta of ventas) {
         total += valorVenta(venta);
@@ -13,6 +15,7 @@ const totalVendido = (ventas) => {
 };
 
 const unidadesVendidas = (ventas) => {
+    if(!ventas.length) return 0
     let total = 0;
     for (const venta of ventas) {
         total += venta.cantidad;
@@ -21,6 +24,7 @@ const unidadesVendidas = (ventas) => {
 };
 
 const ventaMayor = (ventas) => {
+    if(!ventas.length) return 0
     let mayor = 0;
     for (const venta of ventas) {
         const valorActual = valorVenta(venta);
@@ -32,6 +36,7 @@ const ventaMayor = (ventas) => {
 };
 
 const ticketPromedio = (ventas) => {
+    if(!ventas.length) return 0
     let total = 0;
     let ventasValidas = 0
     for (const venta of ventas) {
@@ -47,8 +52,6 @@ const ticketPromedio = (ventas) => {
     return Math.floor(total / ventasValidas);
 };
 
-console.log(ticketPromedio(ventas));
-
 const normalizarPalabra = (palabra) => {
     const limpia = palabra
         .trim()
@@ -61,6 +64,7 @@ const normalizarPalabra = (palabra) => {
 };
 
 const ventasPorCiudad = (ventas, ciudad) => {
+    if(!ventas.length) return 0
     let cantidadVentas = 0;
     const ciudadNor = normalizarPalabra(ciudad);
     for (const venta of ventas) {
@@ -83,6 +87,7 @@ const unidadesVendidasM = ventas.reduce(
 );
 
 const ventasPorCiudadM = (ventas, ciudad) => {
+    if(!ventas.length) return 0;
     return ventas
         .filter(
             (venta) => normalizarPalabra(venta.ciudad) === normalizarPalabra(ciudad),
@@ -91,18 +96,20 @@ const ventasPorCiudadM = (ventas, ciudad) => {
 };
 
 const totalPorCiudad = ventas.reduce((acc, venta) => {
-    if (!(normalizarPalabra(venta.ciudad) in acc)) {
-        acc[normalizarPalabra(venta.ciudad)] = 0;
+    const ciudadNormalizada = normalizarPalabra(venta.ciudad);
+    if (!(ciudadNormalizada in acc)) {
+        acc[ciudadNormalizada] = 0;
     }
-    acc[normalizarPalabra(venta.ciudad)] += valorVenta(venta);
+    acc[ciudadNormalizada] += valorVenta(venta);
     return acc;
 }, {});
 
 const unidadesPorProducto = ventas.reduce((acc, venta) => {
-    if (!(normalizarPalabra(venta.producto) in acc)) {
-        acc[normalizarPalabra(venta.producto)] = 0;
+    const prodNormalizado = normalizarPalabra(venta.producto)
+    if (!(prodNormalizado in acc)) {
+        acc[prodNormalizado] = 0;
     }
-    acc[normalizarPalabra(venta.producto)] += venta.cantidad;
+    acc[prodNormalizado] += venta.cantidad;
     return acc;
 }, {});
 
@@ -115,12 +122,10 @@ const topProductosPorvalor = (ventas, k = 3) => {
             acc[normalizarPalabra(venta.producto)] += valorVenta(venta);
             return acc;
         }, {}),
-    )
+        )
         .sort((a, b) => b[1] - a[1])
         .slice(0, k);
 };
-
-console.log(topProductosPorvalor(ventas));
 
 function ventaMayorM(ventas) {
     let mayor = 0;
@@ -143,18 +148,19 @@ const ventasDelDia = (ventas, fecha) => {
 };
 
 module.exports = {
+    valorVenta,
     totalVendido,
     totalVendidoM,
     unidadesVendidas,
     unidadesVendidasM,
-    ventasPorCiudad,
-    ticketPromedio,
+    ventaMayor,
     ventaMayorM,
+    ticketPromedio,
+    ventasPorCiudad,
     totalPorCiudad,
     ventasPorCiudadM,
     unidadesPorProducto,
     topProductosPorvalor,
     ventasDelDia,
-    valorVenta,
     normalizarPalabra,
 };
