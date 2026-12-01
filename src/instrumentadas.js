@@ -65,4 +65,4 @@ function orquestador(tamanios){
     })
 }
 
-console.log(orquestador([100]));
+

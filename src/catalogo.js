@@ -1,6 +1,3 @@
-const { normalizarPalabra } = require('./analitica');
-const { generarVentas } = require('./generador');
-
 const productos = [
     { producto: "Origen Nariño 250 g", precio: 26000 },
     { producto: "Origen Huila 500 g", precio: 42000 },
@@ -13,7 +10,6 @@ const productos = [
 ];
 
 function comboRegalo(catalogo, valor) {
-    const recomendaciones = [];
     for (let i = 0; i < catalogo.length; i++) {
         for (let j = i + 1; j < catalogo.length; j++) {
             if (catalogo[i].precio + catalogo[j].precio == valor) {
@@ -27,9 +23,4 @@ function comboRegalo(catalogo, valor) {
     return null;
 }
 
-/*
-Implementa productoEstrellaPorCiudad(ventas) con conteo de frecuencias: un Map por ciudad que cuente las apariciones de cada producto, y devuelve el más frecuente de cada ciudad.
-*/
-
-
-module.exports = { productos };
+module.exports = { productos, comboRegalo };

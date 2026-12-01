@@ -44,7 +44,7 @@ const generarVentas = (n) => {
                 cliente: `C${String(numeroAlAzar(1, Math.floor(n/3)))}`,
                 producto: prod.producto,
                 ciudad: CIUDAD[numeroAlAzar(0, CIUDAD.length - 1)],
-                cantidad: numeroAlAzar(1, 5),
+                cantidad: numeroAlAzar(0, 5),
                 precio: prod.precio
             }
         )

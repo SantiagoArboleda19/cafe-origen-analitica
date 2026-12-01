@@ -3,23 +3,31 @@
 ## Contenido
 
 **Dia 1:**
-1. [Minireto 1: Diccionario de datos y casos borde](#minireto-1-diccionario-de-datos-y-casos-borde)
-2. [Minireto 2: Pseudocódigo, pruebas y trazas](#minireto-2-pseudocódigo-pruebas-y-trazas)
-3. [Minireto 3: Funciones con métodos de arreglos](#minireto-3-funciones-con-métodos-de-arreglos)
-4. [Minireto 4: Errores encontrados (v0.1)](#minireto-4-errores-encontrados-motor-v01)
+
+1.[Minireto 1: Primer tueste: el repositorio y los datos](#minireto-1-primer-tueste-el-repositorio-y-los-datos)
+2.[Minireto 2: Los números del día](#minireto-2-los-números-del-día-recorrer-filtrar-y-acumular)
+3.[Minireto 3: Del ciclo al método](#minireto-3-del-ciclo-al-método-rankings-y-agrupaciones)
+4.[Minireto 4: Analítica v0.1](#minireto-4-analítica-v01-el-primer-reporte)
 
 **Dia 2:**
 
-5. [Minireto 1: Diccionario de datos y casos borde](#minireto-1-diccionario-de-datos-y-casos-borde)
-6. [Minireto 2: Pseudocódigo, pruebas y trazas](#minireto-2-pseudocódigo-pruebas-y-trazas)
-7. [Minireto 3: Funciones con métodos de arreglos](#minireto-3-funciones-con-métodos-de-arreglos)
-8. [Minireto 4: Errores encontrados (v0.1)](#minireto-4-errores-encontrados-motor-v01)
+5.[Minireto 5: ¿Cuánto cuesta cada reporte?](#minireto-5-cuánto-cuesta-cada-reporte)
+6.[Minireto 6: El reporte se volvió lento](#minireto-6-el-reporte-se-volvio-lento)
+7.[Minireto 7: Análisis de recursos](#minireto-7-análisis-de-recursos-tiempo-y-espacio)
+8.[Minireto 8: Revisión de compañero](#minireto-8-revision-de-compañero-juan-david-henao)
+
+**Dia 3:**
+
+9.[Minireto 9: Optimización con `Set` y `Map`](#minireto-9-optimización-de-clientesrecurrentes-con-set-y-map)
+10.[Minireto 10: Combos de regalo](#minireto-10-clasificación-de-complejidad-algoritmica-de-tres-funciones)
+11.[Minireto 11: La mejor racha y el presupuesto](#minireto-11-la-mejor-racha-y-el-presupuesto-exacto)
+12.[Minireto 12: Resumen de la semana](#minireto-12-resumen-de-la-semana)
 
 ---
 
 ## Dia 1
 
-### Minireto 1: Primer tueste: el repositorio y los datos
+## Minireto 1: Primer tueste: el repositorio y los datos
 
 ### P1.5 Diccionario de datos
 
@@ -832,10 +840,12 @@ function comprasPorClientes(ventas) {
 | Versión | Tiempo | Espacio | Por qué |
 | --- | --- | --- | --- |
 | Original (`clientesRecurrentes`) | O(n²) | O(c) | Dos ciclos anidados: cada venta se compara con las siguientes |
-| `clientesRecurrentesSet` | O(n) | O(c) | Un recorrido, y `has` y `add` cuestan O(1) en promedio |
-| `comprasPorClientes` | O(n) | O(c) | Un recorrido, y `get` y `set` cuestan O(1) en promedio |
+| `clientesRecurrentesSet` | O(n + r log r) | O(c) | Un recorrido con `has` y `add` en O(1) promedio, más ordenar los r clientes recurrentes |
+| `comprasPorClientes` | O(n + r log r) | O(c) | Un recorrido con `get` y `set` en O(1) promedio, más ordenar los r clientes recurrentes |
 
 Tanto `Set` como `Map` funcionan con tablas hash, por eso preguntar si un cliente ya existe no obliga a recorrer nada. El espacio sigue siendo O(c), con c los clientes distintos, pero ahora se guardan todos los clientes y no solo los recurrentes.
+
+El ordenamiento final solo se aplica a los r clientes recurrentes, que casi siempre son muchos menos que n. Por eso, en la práctica, el tiempo sigue siendo casi lineal. En el peor caso (r ≈ n/2) sería O(n log n), y aun así mucho mejor que O(n²).
 
 ### P9.5 Mediciones
 
@@ -858,7 +868,7 @@ Se midió con `console.time` y `console.timeEnd`, una corrida por tamaño. La or
 ### Análisis
 
 - **La original crece al cuadrado.** Al multiplicar n por 10, el tiempo se multiplica por un valor cercano a 100, igual que en el Minireto 6.
-- **`Set` y `Map` crecen en línea recta.** Al multiplicar n por 10, el tiempo se multiplica por un valor cercano a 10.
+- **`Set` y `Map` crecen casi en línea recta.** Al multiplicar n por 10, el tiempo se multiplica por un valor cercano a 10.
 - **La ventaja crece con n.** Con 1.000 ventas la mejora es de 13 veces, y con 100.000 pasa de 800 veces: la original tarda casi 46 segundos y las otras dos menos de 60 milisegundos.
 - **`Set` y `Map` empatan.** Las diferencias entre ellos (por ejemplo 7,06 y 5,302 ms con 10.000 ventas) están dentro del ruido de la medición, y con 100.000 dan prácticamente lo mismo.
 - **Proyección con 1.000.000 de ventas** (n × 10 en las lineales, n × 10 al cuadrado en la original, desde 100.000):
@@ -876,8 +886,8 @@ La solución nueva **gasta algo más de memoria para ahorrar muchísimo tiempo**
 | Versión | Qué guarda en memoria | Memoria | Tiempo |
 | --- | --- | --- | --- |
 | Original | Solo los clientes recurrentes | O(c) | O(n²) |
-| `Set` | Los clientes vistos y los recurrentes (2 conjuntos) | O(c) | O(n) |
-| `Map` | Cada cliente con su cantidad de compras (1 mapa) | O(c) | O(n) |
+| `Set` | Los clientes vistos y los recurrentes (2 conjuntos) | O(c) | O(n + r log r) |
+| `Map` | Cada cliente con su cantidad de compras (1 mapa) | O(c) | O(n + r log r) |
 
 c es la cantidad de clientes distintos.
 
@@ -988,7 +998,9 @@ Complejidad espacial: En el peor caso O(n) -> Genera un diccionario de la clase 
 
 ## Minireto 11: La `mejor racha` y el `presupuesto exacto`
 
-### P11.1 Complejidad **mejorSemanaBruta(dias, k):** Dos ciclos anidados -> O(n * K) pero O(n^2) en el peor de los casos
+### P11.1 Complejidad **mejorSemanaBruta(dias, k):**
+
+Dos ciclos anidados -> O(n * K) pero O(n^2) en el peor de los casos
 
 ### P11.3 Primeras tres posiciones de la ventana
 
@@ -1050,3 +1062,33 @@ Los punteros se cruzan (`izq` llega a 4, igual que `der`) y termina. Resultado: 
 
 **Costo de ordenar:**
 En `parMasCercano`, el recorrido con dos punteros es lineal, pero ordenar los precios cuesta O(n log n). Al sumar ambos domina el término de mayor crecimiento, por lo que la función completa es O(n log n). Aun así es mejor que probar todas las parejas (O(n²)). Si los precios llegaran ya ordenados, el costo bajaría a O(n).
+
+## Minireto 12: Resumen de la semana
+
+### Qué construí en cada MiniReto
+
+| MiniReto | Qué aporta | Parte del producto que construye | Cómo se conecta con los siguientes |
+| --- | --- | --- | --- |
+| 1. Primer tueste: el repositorio y los datos | Modelo de datos y casos borde detectados | Base de datos del motor (`datos.js`) | Todas las funciones trabajan sobre este arreglo |
+| 2. Los números del día | Indicadores con ciclos y manejo de vacíos | Indicadores básicos | Se reescriben con métodos en el reto 3 |
+| 3. Del ciclo al método | Agrupaciones, rankings y verificación | Reportes por ciudad y producto | Se integran en el reporte del reto 4 |
+| 4. Analítica v0.1 | Reporte por consola y depuración | Primera versión entregable | Es la línea base que se mide el Día 2 |
+| 5. ¿Cuánto cuesta cada reporte? | Generador de datos y conteo de operaciones | Herramientas de medición | Se usan en todas las mediciones siguientes |
+| 6. El reporte que se volvió lento | Diagnóstico O(n²) con tiempos reales | Identificación del cuello de botella | Se optimiza en el reto 9 |
+| 7. Tiempo, memoria y cadenas | Análisis espacial y decisión de diseño | Versión final de `totalCiudad` | Alimenta el informe del reto 8 |
+| 8. Analítica v0.2 | Informe de rendimiento y plan | `RENDIMIENTO.md` | Guía las optimizaciones del Día 3 |
+| 9. Clientes recurrentes en tiempo lineal | `Set` y `Map` en lugar de ciclos anidados | Reporte de recurrentes optimizado | Se integra en el reporte final |
+| 10. Combos de regalo y frecuencias | Complementos y conteo de frecuencias | Análisis comerciales nuevos | Se integran en el reporte final |
+| 11. La mejor racha y el presupuesto | Ventana deslizante y dos punteros | Análisis temporal y de presupuesto | Se integran en el reporte final |
+| 12. Analítica v1.0 | Integración, comparación y documentación | Producto final | Cierra la semana y prepara la entrega |
+
+### Estrategia de resolución en cada optimización
+
+| MiniReto | Problema | Estrategia aplicada | Antes | Después |
+| --- | --- | --- | --- | --- |
+| 7 | `totalCiudad` normalizaba y copiaba cada venta | Recorrer una sola vez y acumular en un objeto, sin crear copias | Copias de cada venta | O(n) |
+| 9 | `clientesRecurrentes` comparaba cada venta con todas las siguientes | Recordar lo ya visto en un `Set` o un `Map`: si el cliente ya está, es recurrente | O(n²) | O(n + r log r) |
+| 10 | `comboRegalo` probaba todas las parejas de productos | Guardar en un `Map` los precios vistos y preguntar si ya apareció el complemento (`valor − precio`) | O(n²) | O(n) |
+| 10 | `productoEstrellaPorCiudad` necesitaba contar por ciudad y por producto | `Map` de `Map`: un recorrido cuenta, y luego se elige el mayor de cada ciudad | Varios recorridos | O(n + Σ p log p) |
+| 11 | `mejorSemanaBruta` sumaba cada semana desde cero | Ventana deslizante: sumar el día que entra y restar el que sale | O(n · k) | O(n) |
+| 11 | `parMasCercano` necesitaba la mejor pareja bajo un presupuesto | Ordenar los precios y usar dos punteros desde los extremos | O(n²) | O(n log n) |

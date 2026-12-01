@@ -13,8 +13,8 @@ function clientesRecurrentes(ventas) {
     }
     return recurrentes;
 }
+
 const ventasGeneradas = generarVentas(30);
-console.log(clientesRecurrentes(ventasGeneradas));
 
 function tiempos(tamanios, funcion){
     for (const tamanio of tamanios) {
@@ -24,4 +24,4 @@ function tiempos(tamanios, funcion){
     }   
 }
 
-//console.log(tiempos([1000, 2000, 4000, 8000, 16000], clientesRecurrentes));
+module.exports = { clientesRecurrentes }

@@ -2,6 +2,8 @@ const { ventas } = require('./datos');
 const { normalizarPalabra, valorVenta } = require('./analitica')
 const { generarVentas } = require('./generador');
 
+const ventasGeneradas = generarVentas(10000)
+
 function totalCiudadCadena(ventas, ciudad)  {
     const ciudadNor = normalizarPalabra(ciudad)
     return ventas
@@ -23,14 +25,9 @@ function totalCiudadUnaPasada(ventas, ciudad){
     }
     return total
 }
-const ventasGeneradas = generarVentas(10000)
 
 for (let i = 1; i <= 3; i++) {
     console.time("Tiempo" + i);
     totalCiudadCadena(ventasGeneradas, "medellin"); 
     console.timeEnd("Tiempo" + i);
 }
-
-
-
-console.log(totalCiudadUnaPasada(ventasGeneradas, "medellin"));

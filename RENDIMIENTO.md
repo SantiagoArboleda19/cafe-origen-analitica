@@ -1,6 +1,6 @@
 # RENDIMIENTO: complejidad del motor de ventas
 
-**Convenciones:** n = número de ventas (aquí n = 10.000). c = ciudades distintas, p = productos distintos. El espacio cuenta solo la memoria extra que crea la función (incluido lo que devuelve), no los datos que recibe. Las "operaciones" son un conteo analítico para n = 10.000, no un tiempo medido.
+**Convenciones:** n = número de ventas (aquí n = 10.000). c = ciudades distintas, p = productos distintos, q = clientes distintos. El espacio cuenta solo la memoria extra que crea la función (incluido lo que devuelve), no los datos que recibe. Las "operaciones" son un conteo analítico para n = 10.000, no un tiempo medido.
 
 ## Funciones de cálculo
 
@@ -13,7 +13,7 @@
 | `unidadesVendidasM` | Igual que `unidadesVendidas`, con `reduce` | O(n) | O(1) | `reduce` con acumulador numérico | 10.000 iteraciones |
 | `ventaMayor` | Devuelve el valor de la venta más grande | O(n) | O(1) | Un ciclo; solo guarda la mayor vista | 10.000 comparaciones |
 | `ventaMayorM` | Devuelve la venta más grande con `reduce` | O(n) | O(1) | `acc` guarda una referencia a una sola venta | 10.000 comparaciones |
-| `ticketPromedio` | Valor total entre unidades vendidas | O(n) | O(1) | Un ciclo propio más dos llamadas a `unidadesVendidas`: 3n pasos, y la constante 3 se elimina | 30.000 iteraciones |
+| `ticketPromedio` | Valor total entre ventas validas | O(n) | O(1) | Un ciclo propio. | 10.000 iteraciones |
 | `normalizarPalabra` | Quita tildes y espacios y deja formato "Palabra" | O(L) ≈ O(1) | O(L) ≈ O(1) | Depende del largo de la palabra, que es pequeño y acotado | 1 por llamada |
 | `ventasPorCiudad` | Suma el valor de las ventas de una ciudad | O(n) | O(1) | Un ciclo; los strings temporales se descartan en cada vuelta | 10.000 iteraciones |
 | `ventasPorCiudadM` | Igual, con `filter` y `reduce` | O(n) | O(n) | `filter` crea un arreglo de hasta n ventas | 10.000 (filter) + hasta 10.000 (reduce) |
@@ -24,6 +24,15 @@
 | `topProductosPorvalor` | Los k productos con mayor valor vendido | O(n + p log p) | O(p) | Agrupa en un objeto con todos los productos, crea `Object.entries` y ordena todo antes del `slice(0, k)`. El espacio es O(p) y no O(k) | 10.000 iteraciones + ordenar p productos |
 | `ventasDelDia` | Ventas de una fecha | O(n) | O(n) | `acc` guarda hasta n ventas | 10.000 iteraciones |
 | `clientesRecurrentes` | Clientes que aparecen en más de una venta | **O(n²)** (hasta O(n³) en el peor caso teórico) | O(c), O(n) en el peor caso | Dos ciclos anidados comparan cada venta con las siguientes; `includes` es un recorrido oculto sobre `recurrentes`, que solo guarda clientes distintos | n(n-1)/2 = **49.995.000 comparaciones**; tiempo estimado ≈ 0,45 s (regla de tres desde 16.000 → 1,163 s, **no medido**) |
+| `clientesRecurrentesSet` | Clientes que aparecen en más de una venta, con dos `Set` (vistos y recurrentes); el resultado sale ordenado | O(n + r log r) | O(c) | Un recorrido con `has` y `add` en O(1) promedio; al final ordena los r clientes recurrentes. En el peor caso (r ≈ n/2) es O(n log n) | 10.000 iteraciones + ordenar r clientes |
+| `comprasPorClientes` | Clientes recurrentes con un `Map` de cliente a cantidad de compras; el resultado sale ordenado | O(n + r log r) | O(c) | Un recorrido para contar, otro sobre el `Map` (c ≤ n) y el ordenamiento final de los r recurrentes | 10.000 iteraciones + hasta c del `Map` + ordenar r |
+| `primerClienteUnico` | Primer cliente que compró una sola vez | O(n) | O(c) | Un recorrido para contar compras por cliente y otro sobre el `Map` (c ≤ n), que se detiene al encontrar el primero con 1 compra | 10.000 iteraciones + hasta c del `Map` |
+| `productoEstrellaPorCiudad` | Producto con más ventas en cada ciudad | O(n + Σ p log p); O(n log n) en el peor caso | O(min(n, c · p)) | Un recorrido cuenta ventas por ciudad y producto; luego ordena los productos de cada ciudad para tomar el mayor. Aunque hay ciclos anidados, suman como máximo las combinaciones distintas de ciudad y producto (≤ n) | 10.000 iteraciones + ordenar los productos de cada ciudad |
+| `comboRegalo` | Pareja de productos del catálogo cuya suma es el valor buscado (fuerza bruta) | **O(n²)** | O(1) | Dos ciclos anidados prueban todas las parejas: n(n−1)/2 | 49.995.000 parejas (peor caso, con n = 10.000 productos) |
+| `comboRegaloMap` | Lo mismo, con un `Map` de precios ya vistos | O(n) | O(n) | Un recorrido; cada producto pregunta si ya apareció su complemento (`has` en O(1)) y guarda su precio | 10.000 consultas (peor caso) |
+| `mejorSemanaBruta` | Semana de k días con mayor total, sumando cada bloque desde cero | O(n · k); O(n²) si k ≈ n/2 | O(1) | Hay n − k + 1 semanas y cada una suma k días con dos ciclos anidados | (n − k + 1) · k = 69.958 sumas con k = 7 |
+| `mejorSemana` | La misma semana, con ventana deslizante | O(n) | O(1) | Suma la primera ventana (k pasos) y luego, por cada día, suma el que entra y resta el que sale | 10.000 pasos (7 + 9.993) |
+| `parMasCercano` | Pareja de productos con la mayor suma sin pasar el presupuesto, con dos punteros | O(n log n) | O(n) | Ordenar los precios cuesta O(n log n) y el recorrido con dos punteros cuesta O(n), así que domina el ordenamiento. La copia `[...precios]` ocupa O(n) | ≈ 133.000 (ordenar) + hasta 9.999 pasos (punteros) |
 
 ## Funciones de generación y medición
 
@@ -31,6 +40,9 @@
 | --- | --- | --- | --- | --- | --- |
 | `numeroAlAzar` | Número entero al azar en un rango | O(1) | O(1) | Una operación aritmética | 1 por llamada |
 | `fechaAzar` | Fecha al azar con formato `AAAA-MM-DD` | O(1) | O(1) | Tres números al azar y un string de 10 caracteres | 3 números al azar por llamada |
+| `PRODUCTOS` | Constante calculada al cargar: lista de productos distintos con su precio, construida a partir de `ventas` | O(n · p); O(n²) en el peor caso | O(n) | El `map` crea un arreglo de n objetos y, por cada uno, `some` recorre los productos distintos ya guardados | n (map) + hasta n · p comparaciones (`some`) |
+| `CIUDAD` | Constante calculada al cargar: lista de ciudades distintas | O(n · c); O(n²) en el peor caso | O(n) | El `map` crea un arreglo de n ciudades y `some` recorre las ciudades distintas ya guardadas | n (map) + hasta n · c comparaciones (`some`) |
+| `CLIENTES` | Constante calculada al cargar: lista de clientes distintos | O(n · q); O(n²) en el peor caso | O(n) | El `map` crea un arreglo de n clientes y `some` recorre los clientes distintos ya guardados | n (map) + hasta n · q comparaciones (`some`) |
 | `generarVentas` | Crea un arreglo de n ventas aleatorias | O(n) | O(n) | Un ciclo de n vueltas con trabajo constante; guarda n objetos de tamaño fijo | 10.000 objetos creados |
 | `totalVendidoI` | `totalVendido` con contadores | O(n) | O(1) | El contador `{v, c}` siempre ocupa lo mismo, aunque su valor crezca | v = 10.000 |
 | `ventaMayorI` | `ventaMayor` con contadores | O(n) | O(1) | Igual: una referencia y un contador de tamaño fijo | v = 10.000, c = 10.000 |
@@ -38,6 +50,11 @@
 | `primeraVenta` | Devuelve la primera venta | O(1) | O(1) | Lee una sola posición | v = 1 |
 | `orquestador` | Corre las versiones con contadores para varios tamaños | O(suma de los tamaños) | O(n), con n el mayor tamaño | En cada vuelta crea un arreglo de n ventas que se descarta al terminar | genera 10.000 ventas y corre 4 funciones sobre ellas |
 | `tiempos` | Mide `clientesRecurrentes` con `console.time` para varios tamaños | O(n²) por tamaño | O(n), con n el mayor tamaño | `generarVentas` crea un arreglo por vuelta; el tiempo lo domina `clientesRecurrentes` | 49.995.000 comparaciones para n = 10.000 |
+| `crearMaps` | Crea y devuelve un `Map` vacío | O(1) | O(1) | Una sola instrucción, sin ciclos | 1 por llamada |
+| `generarNumeros` | Crea un arreglo de n números al azar (ventas diarias) | O(n) | O(n) | Un ciclo de n vueltas con trabajo constante; guarda n números | 10.000 números creados |
+| `tiemposSet` | Mide `clientesRecurrentesSet` con `console.time` para varios tamaños | O(n + r log r) por tamaño | O(n), con n el mayor tamaño | `generarVentas` y `clientesRecurrentesSet` son casi lineales; el arreglo de cada vuelta se descarta | genera 10.000 ventas y las recorre una vez |
+| `tiemposMap` | Mide `comprasPorClientes` con `console.time` para varios tamaños | O(n + r log r) por tamaño | O(n), con n el mayor tamaño | Igual que `tiemposSet`, con un `Map` | genera 10.000 ventas y las recorre una vez |
+| `tiemposOriginal` | Mide `clientesRecurrentes` con `console.time` para varios tamaños | O(n²) por tamaño | O(n), con n el mayor tamaño | Domina `clientesRecurrentes`, que compara cada venta con las siguientes | 49.995.000 comparaciones para n = 10.000 |
 
 ## Tiempos medidos de `clientesRecurrentes`
 
@@ -53,8 +70,8 @@
 Al duplicar n el tiempo se multiplica por casi 4, lo que es consistente con O(n²). La regla de estimación es: si n se multiplica por k, el tiempo se multiplica por k². Desde 16.000 hasta 1.000.000 de ventas la estimación es de más de 1 hora.
 
 ---
- 
-## Minireto 8: Proyección con 1.000.000 de ventas
+
+## Proyección con 1.000.000 de ventas
 
 ### 8.1 Método
 
@@ -77,17 +94,16 @@ Los tiempos de los reportes lineales se midieron con **10.000 ventas**, con `con
 | `ventasDelDia`         |                  0,23 ms | 0,23 × 100   |                ≈ 23 ms |
 | `ventasPorCiudad`      |                  2,65 ms | 2,65 × 100   |               ≈ 265 ms |
 | `totalCiudadUnaPasada` |                  2,72 ms | 2,72 × 100   |               ≈ 272 ms |
+| `totalCiudadCadena`    |                   2,9 ms | 2,9 × 100    |               ≈ 290 ms |
 | `ventasPorCiudadM`     |                  4,57 ms | 4,57 × 100   |               ≈ 457 ms |
+| `unidadesPorProducto`  |                  5,33 ms | 5,33 × 100   |               ≈ 533 ms |
 | `totalPorCiudadI`      |                   7,8 ms | 7,8 × 100    |               ≈ 780 ms |
 | `topProductosPorvalor` |                  7,94 ms | 7,94 × 100   |               ≈ 794 ms |
-| `totalCiudadCadena`    |                pendiente | pendiente    |              pendiente |
 
 #### Observaciones
 
 - Todos los reportes lineales se estiman en **menos de 1 segundo** con 1.000.000 de ventas.
 - Las funciones que llaman a `normalizarPalabra` son unas 10 veces más lentas que las que solo suman, porque normalizar un texto cuesta más que una multiplicación. Siguen siendo O(n): solo cambia la constante.
-- `ventaMayor` salió más rápida de lo esperado. Puede ser una optimización del motor, así que el dato se toma con cautela.
-- `totalCiudadCadena` tardó 10,9 s con 10.000 ventas por un error de código (`...ventas` en vez de `...venta`), que la volvía cuadrática. Se corrige y se mide de nuevo antes de proyectarla.
 
 ### 8.3 Reporte cuadrático: `clientesRecurrentes` (O(n²))
 
@@ -118,10 +134,7 @@ Para esta función se usan las mediciones del Minireto 6, no las de 10.000 venta
 
 Con 1.000.000 de ventas, los reportes lineales siguen siendo rápidos porque su tiempo crece en línea recta con los datos. `clientesRecurrentes` pasa de 45 segundos (con 100.000 ventas) a más de una hora, porque su tiempo crece al cuadrado: 10 veces más datos significan 100 veces más tiempo. Es el reporte que hay que rediseñar antes de que el negocio llegue a ese volumen, por ejemplo contando los clientes en un solo recorrido con un `Map`, lo que lo bajaría a O(n).
 
-### Limitaciones
-
-- Es una estimación a partir del patrón de crecimiento, no una medición con 1.000.000 de ventas. El tiempo real depende del equipo y de factores como la memoria caché y el recolector de basura.
-- Los tiempos con 10.000 ventas son muy pequeños y tienen margen de error (por ejemplo, `totalPorCiudadI` varió entre 6,3 y 9,3 ms entre corridas), y ese error también se multiplica por 100 al proyectar.
+---
 
 ## Riesgos
 
@@ -149,12 +162,13 @@ Para ver la diferencia: con 1.000.000 de ventas, una función lineal hace del or
 | **5. Muy bajo** | `totalVendido`, `unidadesVendidas`, `totalVendidoM`, `unidadesVendidasM`, `ventaMayor`, `ventaMayorM`, `ticketPromedio`, `ventasPorCiudad`, `totalCiudadUnaPasada`, `totalVendidoI`, `ventaMayorI` | O(n) | O(1) | Un solo recorrido y memoria fija. Crecen en línea recta con los datos. |
 | **6. Sin riesgo** | `valorVenta`, `normalizarPalabra`, `numeroAlAzar`, `fechaAzar`, `primeraVenta` | O(1) | O(1) | No dependen de n. |
 
-### Observaciones
+### Observaciones finales
 
 - **El nivel 1 es el único que hay que rediseñar ya.** Una alternativa es contar los clientes en un solo recorrido con un `Map` o un `Set`, lo que lo baja a O(n).
 - **El nivel 2 depende de los datos, no de n.** Hoy el riesgo es bajo porque hay pocos clientes, ciudades y productos distintos, pero crece si el negocio suma muchos valores distintos.
 - **Dentro de un mismo nivel, la diferencia se ve en la memoria.** Por eso `totalCiudadCadena` (nivel 3) es más riesgosa que `totalCiudadUnaPasada` (nivel 5), aunque las dos son O(n) en tiempo. Esa fue la razón para quedarse con la de una pasada.
-- **`ticketPromedio` recorre el arreglo 3 veces (3n),** pero Big O elimina la constante, así que queda en O(n) y en el nivel 5.
+
+---
 
 ## Plan de optimización
 
@@ -199,12 +213,19 @@ Tanto `Set` como `Map` funcionan con tablas hash, así que preguntar si un clien
 
 El espacio sigue siendo O(c), con c los clientes distintos, pero ahora se guardan **todos** los clientes distintos y no solo los recurrentes. Es un poco más de memoria a cambio de pasar de tiempo cuadrático a lineal.
 
-### Qué cuidar al implementarla
+---
 
-- **El orden del resultado puede cambiar.** La versión actual anota a un cliente según su primera venta que tiene una repetición. La nueva lo anota en su segunda aparición. Son los mismos clientes, pero en otro orden, así que para comparar hay que ordenar ambos resultados.
-- **Verificar que da lo mismo.** Comparar las dos versiones con las mismas 10.000 ventas, como se hizo con `totalCiudad`.
-- **Medir si la mejora es real.** Repetir las mediciones con n = 1.000 a 16.000 y 100.000. Si la función es lineal, al duplicar n el tiempo debería duplicarse (y no cuadruplicarse), y con 100.000 debería quedar muy por debajo de los 45,23 s actuales.
+## Comparación v0.1 vs v1.0
 
-### Estado
+Se midió el tiempo total de ejecución del reporte utilizando 10.000 y 100.000 ventas generadas.
 
-Pendiente de implementar. Este plan solo describe la idea.
+| Cantidad de ventas | v0.1 | v1.0 |
+| --- | --- | --- |
+| 10.000 | 37.939 ms | 15.417 ms |
+| 100.000 | 142.698 ms | 110.273 ms |
+
+### Observación
+
+La versión v0.1 realiza los cálculos utilizando las versiones anteriores de las funciones, mientras que la v1.0 utiliza las versiones optimizadas.
+
+Al aumentar la cantidad de ventas, se puede observar cómo cambia el tiempo de ejecución de cada versión. Los resultados pueden variar dependiendo del computador donde se realice la prueba.
