@@ -1,4 +1,4 @@
-# Motor de análisis de ventas (v0.2)
+# Motor de análisis de ventas (v1.0)
 
 Programa en JavaScript (Node.js) que analiza un listado de ventas (fija o aleatoria con n ventas)de **Café Origen** y responde preguntas del negocio: cuánto se vendió, dónde, qué productos funcionan mejor, quiénes son los clientes recurrentes y cuál fue la mejor semana. Está pensado para que la gerencia pueda ejecutarlo y leer el reporte sin abrir el código.
 
